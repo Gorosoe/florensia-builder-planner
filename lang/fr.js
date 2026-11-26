@@ -52,6 +52,9 @@ registerLang("fr", {
     defense: "Défense",
     physical_def: "Déf. physique",
     magic_def: "Déf. magique",
+    crit_stun_res: "Résist. crit / étourdissement",
+    soft_cap_title: "Au-delà du soft cap ({cap}), chaque point ne compte que pour 35 % : valeur effective {eff}",
+    soft_cap_short: "eff.",
     evasion: "Esquive",
     weapon: "Arme",
     attack_speed: "Vitesse d'attaque",
@@ -195,11 +198,11 @@ registerLang("fr", {
     level_high_to_low: "Niveau décroissant",
     level_low_to_high: "Niveau croissant",
     name: "Nom",
-    item_seals_0_to_5_never: "Sceaux de l'objet : 0 à 5. Jamais sur les bijoux cash, les boucliers ni les objets craftables (sauf objets Realm niv. 101 à 105). Options et plages tirées des tables du jeu selon le niveau de l'objet.",
+    item_seals_0_to_5_never: "Sceaux de l'objet : 0 à 5. Toutes les armes en acceptent depuis le patch 2.8 (Seal Pearl), craftables comprises. Jamais sur les bijoux cash, les boucliers ni les autres objets craftables (sauf objets Realm niv. 101 à 105). Options et plages tirées des tables du jeu selon le niveau de l'objet.",
     value: "Valeur",
     add: "Ajouter",
     footer_disclaimer: `<b>Outil de fan non officiel.</b> Florensia, ses noms, données et icônes appartiennent à leurs propriétaires respectifs. Ce site n'est pas lié à l'éditeur du jeu.`,
-    footer_credits: `Formules de stats, arbres de compétences et extraction des données basés sur <a href="https://github.com/HealYouDown/flandria" target="_blank" rel="noopener">Flandria</a> par HealYouDown, sous licence <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Ce builder est distribué sous la même licence ; son code source est cette page elle-même. Données du patch du 16/10/2026.`,
+    footer_credits: `Formules de stats, arbres de compétences et extraction des données basés sur <a href="https://github.com/HealYouDown/flandria" target="_blank" rel="noopener">Flandria</a> par HealYouDown, sous licence <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Ce builder est distribué sous la même licence ; son code source est cette page elle-même. Données du patch 2.8 du 26/11/2026.`,
   },
   // effect (bonus) names, by game effect code
   effects: {
@@ -244,6 +247,7 @@ registerLang("fr", {
     159: "WIS",
     160: "VOL",
     161: "LUC",
+    900: "Résistance crit / étourdissement",
     173: "Précision",
   },
   // weapon types, as shown in the item list

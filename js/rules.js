@@ -4,6 +4,11 @@ const job=()=>S.land>=40?S.job:"";
 const SEA_PTS_CAP=69;
 const pointsTotal=()=>S.land*3+(Math.min(S.sea,SEA_PTS_CAP)-1);
 const pointsUsed=()=>Object.values(S.pts).reduce((a,b)=>a+b,0);
+// patch 2.8 stat soft cap: 160 per stat for base classes, 350 once a job (subclass) is taken;
+// every point above the cap counts for 35 %
+const SOFT_CAP={base:160,job:350},SOFT_CAP_RATE=0.35;
+const softCap=()=>job()?SOFT_CAP.job:SOFT_CAP.base;
+const soft=(v,cap)=>v>cap?cap+(v-cap)*SOFT_CAP_RATE:v;
 function canUse(it){
   const cn=CLASSES[S.cls].name;
   if(it.c.length&&!it.c.includes(cn)&&!(job()&&it.c.includes(job())))return false;
@@ -23,9 +28,12 @@ function equipped(){const o={};for(const [k] of SLOTS){const it=S.eq[k];if(it)o[
 function itemFrom(slotKind,idx){return idx==null?null:D.items[slotKind][idx]}
 
 const MASTERY={"one-handed sword":"one_handed_sword","two-handed sword":"two_handed_sword","rifle":"rifle","dual guns":"duals"};
-const PASSIVES=[[/max\. HP by (\d+)/,[0]],[/own MP by (\d+)/,[1]],[/melee accuracy by (\d+)/,[14]],[/magic accuracy by (\d+)/,[16]],[/accuracy by (\d+) and the max range/,[15]],
-  [/chances of a critical hit by (\d+)/,[23]],[/magic critical chance by (\d+)/,[25]],[/avoidance rate by (\d+)/,[4]],[/Increases your physical defence by (\d+)/,[12]],
-  [/wearing a shield, physical defence is increased by (\d+)/,[12],sh=>sh],[/maximum magic damage by (\d+)/,[10]]];
+// matched on the skill descriptions (rewritten in patch 2.8: "max HP", "evasion", "defense", "critical rate"…)
+const PASSIVES=[[/max\.? HP by (\d+)/,[0]],[/(?:own|max) MP by (\d+)/,[1]],[/melee accuracy by (\d+)/,[14]],[/magic accuracy by (\d+)/,[16]],[/accuracy by (\d+) and the max range/,[15]],
+  [/(?:chances of a critical hit|melee critical rate) by (\d+)/,[23]],[/magic critical (?:chance|rate) by (\d+)/,[25]],[/(?:avoidance|evasion) rate by (\d+)/,[4]],[/Increases your physical defen[cs]e by (\d+)/,[12]],
+  [/wearing a shield, physical defen[cs]e is increased by (\d+)/,[12],sh=>sh],[/maximum magic damage by (\d+)/,[10]],
+  // Aggression: "Increases your base melee attack power, including your weapon, by 15%"
+  [/base melee attack power, including your weapon, by (\d+)%/,[6,7],null,"*"]];
 function compute(){
   const c=CLASSES[S.cls],L=S.land;
   const add={},mul={},stb={str:0,dex:0,con:0,int:0,wis:0,vol:0,luc:0};
@@ -55,17 +63,24 @@ function compute(){
   let mast=0,rangeUp=0;
   const shieldOn=SLOTS.some(([k,,kind])=>kind==="shield"&&isActive(k)&&itemFrom(kind,S.eq[k]));
   for(const [k,lv] of Object.entries(S.sk||{})){const sk=skills()[k];if(!sk||!lv||!sk.lv[lv-1])continue;
-    const d=sk.lv[lv-1][7]||"";if(/Toggle|for \d+ (minutes|seconds)/.test(d))continue;
-    {const m=d.match(/wearing (?:a )?(one-handed sword|two-handed sword|rifle|Dual Guns)[^\d]*by (\d+)/i);if(m&&wpn&&(MASTERY[m[1].toLowerCase()]===wpn.t||/dual guns/i.test(m[1]))){/* in-game bug: Dual Gun Mastery applies with any weapon */mast+=+m[2];passives.push(sk.n+" "+lv+tx("passive_attack_bonus")+m[2])}}
+    const d=sk.lv[lv-1][7]||"";if(/Toggle|for [\d.]+ (minutes|seconds)/.test(d))continue;
+    // weapon masteries, 2.8 wording: "Increases your (maximum) melee/ranged attack power by N while wielding a rifle",
+    // Dual Gun Mastery: "Increases your ranged attack power by N. When wielding Dual Guns, also increases your attack speed by 15%."
+    {const w=d.match(/(?:wearing|wielding) (?:a |an )?(one-handed sword|two-handed sword|rifle|Dual Guns)/i),m=w&&d.match(/attack (?:power|damage) by (\d+)/i);
+     if(m&&wpn&&(MASTERY[w[1].toLowerCase()]===wpn.t||/dual guns/i.test(w[1]))){/* in-game bug: Dual Gun Mastery applies with any weapon */mast+=+m[1];passives.push(sk.n+" "+lv+tx("passive_attack_bonus")+m[1])}
+     const sp=/dual guns/i.test(w?w[1]:"")&&wpn&&wpn.t==="duals"&&d.match(/attack speed by (\d+)%/i);if(sp)push([131,"*",+sp[1]/100])}
     {const m=d.match(/max range at which you can fire by (\d+)\s*M/i);if(m)rangeUp+=+m[1]*100}
-    for(const [re,codes,cond] of PASSIVES){const m=d.match(re);if(m&&(!cond||cond(shieldOn))){codes.forEach(c=>push([c,"+",+m[1]]));passives.push(sk.n+" "+lv+tx("colon")+fmtB([codes[0],"+",+m[1]]))}}}
+    for(const [re,codes,cond,op="+"] of PASSIVES){const m=d.match(re);if(m&&(!cond||cond(shieldOn))){const v=op==="*"?m[1]/100:+m[1];codes.forEach(c=>push([c,op,v]));passives.push(sk.n+" "+lv+tx("colon")+fmtB([codes[0],op,v]))}}}
   const t={};for(const [k] of STATS)t[k]=c.base[k]+(S.pts[k]||0)+stb[k];
-  const b=base(S.cls,L,t);
+  // patch 2.8 soft cap: points above the cap (all sources counted) only count for SOFT_CAP_RATE
+  const cap=softCap(),eff={};for(const [k] of STATS)eff[k]=soft(t[k],cap);
+  const fk=formulaKey(S.cls,job());
+  const b=base(fk,L,eff);
   // % bonuses apply to the unmodified value: class base + stat points only (no item/essence/set stat bonuses),
   // plus the weapon's own base damage (no upgrade); flat bonuses are added on top. Checked against an in-game
   // Gladiator 112 with Brave Cheongsam [Red]. Defense is the exception, see pd/md.
-  const tr={};for(const [k] of STATS)tr[k]=c.base[k]+(S.pts[k]||0);
-  const br=base(S.cls,L,tr);
+  const tr={};for(const [k] of STATS)tr[k]=soft(c.base[k]+(S.pts[k]||0),cap);
+  const br=base(fk,L,tr);
   const A=code=>add[code]||0;
   const P=(...codes)=>codes.reduce((a,k)=>a+(mul[k]||0),0);
   const ATK=[6,7,8,9,10,11];
@@ -74,20 +89,18 @@ function compute(){
   const melee=!wpn||!RANGED.has(wpn.t);
   const r=v=>Math.floor(v);
   const mw=i=>melee?wp[i]:0,rw=i=>!melee?wp[i]:0;
-  // in-game melee corrections per class, see CLASS_CALIBRATION in js/class-formulas.js
-  const cm=CLASS_CALIBRATION[S.cls]?.melee;
-  const cal=cm&&melee?(wpn?cm.weapon:cm.bare).map(x=>x+cm.perStr*(t.str-cm.strFrom)):[0,0];
   // weapon mastery passives (sword, two-handed sword, rifle, dual guns): flat bonus on the attack type the weapon uses, for every class
   const mMel=melee?mast:0,mRng=melee?0:mast;
   const out={
     hp:r(V(b.hp,b.hp,A(0),0)),mp:r(V(b.mp,b.mp,A(1),1)),
-    melMin:r(V(b.mel+mw(0),b.mel+mw(0),A(7)+A(129)+cal[0]+mMel,7)),melMax:r(V(b.mel+mw(1),b.mel+mw(1),A(6)+A(129)+cal[1]+mMel,6)),
+    melMin:r(V(b.raw.mel+mw(0),b.raw.mel+mw(0),A(7)+A(129)+mMel,7)),melMax:r(V(b.raw.mel+mw(1),b.raw.mel+mw(1),A(6)+A(129)+mMel,6)),
     rngMin:r(V(b.rng+rw(0),b.rng+rw(0),A(9)+A(129)+mRng,9)),rngMax:r(V(b.rng+rw(1),b.rng+rw(1),A(8)+A(129)+mRng,8)),
     magMin:r(V(b.mag+wm[0],b.mag+wm[0],A(11)+A(129),11)),magMax:r(V(b.mag+wm[1],b.mag+wm[1],A(10)+A(129),10)),
     hm:r(V(b.hm,b.hm,A(14),14)),hr:r(V(b.hr,b.hr,A(15),15)),hg:r(V(b.hg,b.hg,A(16),16)),
-    cm:r(V(b.cr,b.cr,A(23),23)),crg:r(V(b.cr,b.cr,A(24),24)),cg:r(V(b.cr,b.cr,A(25),25)),
+    cm:r(V(b.cm,b.cm,A(23),23)),crg:r(V(b.crg,b.crg,A(24),24)),cg:r(V(b.cg,b.cg,A(25),25)),
     av:r(V(b.av,b.av,A(4),4)),pd:r((pd+A(12)+A(130))*(1+P(12,130))),md:r((md+A(13)+A(130))*(1+P(13,130))), // defense: % after all bonuses
     // Cariad in-game bug: uses the default ranged speed (1.50 s) and ranged speed bonuses instead of the weapon's own
+    crs:+((mul[CRIT_STUN_RES]||0)*100).toFixed(1),
     speed:wpn?(wpn.t==="cariad"?1500/(1+(mul[131]||0)+(mul[18]||0)):wpn.sp/(1+(mul[131]||0)+(mul[wpn.t==="rifle"?18:17]||0))):null,range:wpn?wpn.rg+(melee?0:rangeUp):null,
   };
   const extras=[];
@@ -95,5 +108,5 @@ function compute(){
     if(add[code])extras.push(fmtB([code,"+",add[code]]));
     if(mul[code])extras.push(fmtB([code,"*",mul[code]]));
   }
-  return {t,stb,out,extras,sets,passives,buffs};
+  return {t,eff,cap,stb,out,extras,sets,passives,buffs};
 }

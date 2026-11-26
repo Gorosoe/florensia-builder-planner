@@ -50,9 +50,9 @@ The interface is available in English and French: it follows the browser's langu
 - Flat bonuses (upgrades, essences, seals, sets, passives, buffs) are added afterwards.
 - Defense is the exception: its percentage bonuses apply after all other bonuses.
 - Attack speed = weapon speed ÷ (1 + speed bonuses).
-- Range = 1.1 m + weapon range.
-- Seals: 0 to 5 per item, with options and value ranges taken from the game tables according to the item's level. Never on cash jewelry, shields or craftable items, except Realm items of level 101 to 105.
-- Mercenary/Gladiator base attack is calibrated against in-game character sheets at level 112; other classes may be slightly off.
+- Range = base range (1.3 m for Saint, 1.1 m otherwise) + weapon range.
+- Seals: 0 to 5 per item, with options and value ranges taken from the game tables according to the item's level. Every weapon can take seals (Seal Pearl, patch 2.8); other items: never on cash jewelry, shields or craftable items, except Realm items of level 101 to 105.
+- Base stats use Flandria's per-job formulas (patch 2.8), checked against in-game sheets of a Shaman 120 and a Gladiator 120.
 
 ## Credits and license
 

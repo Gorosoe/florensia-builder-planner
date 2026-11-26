@@ -75,6 +75,7 @@ section.panel{background:var(--panel);border:1px solid var(--line);border-radius
 .arow b{font-family:var(--f-mono);font-weight:500}
 .arow .base{color:var(--muted);font-size:12px}
 .arow .tot{font-family:var(--f-mono);font-size:16px;min-width:44px;text-align:right}
+.arow .tot .cap{display:block;font-size:11px;color:var(--muted);line-height:1.1}
 .arow .bonus{color:var(--ok);font-size:12px;font-family:var(--f-mono);min-width:30px}
 .step{display:flex;gap:2px}
 .step button{width:28px;height:28px;border:1px solid var(--line);background:transparent;border-radius:var(--r);line-height:1}

@@ -52,6 +52,9 @@ registerLang("en", {
     defense: "Defense",
     physical_def: "Physical def.",
     magic_def: "Magic def.",
+    crit_stun_res: "Crit / stun resist.",
+    soft_cap_title: "Above the soft cap ({cap}) each point only counts for 35 %: effective value {eff}",
+    soft_cap_short: "eff.",
     evasion: "Evasion",
     weapon: "Weapon",
     attack_speed: "Attack speed",
@@ -195,11 +198,11 @@ registerLang("en", {
     level_high_to_low: "Level, high to low",
     level_low_to_high: "Level, low to high",
     name: "Name",
-    item_seals_0_to_5_never: "Item seals: 0 to 5. Never on cash-shop jewelry, shields or craftable items (except Realm items lvl 101 to 105). Options and ranges come from the game tables, based on the item level.",
+    item_seals_0_to_5_never: "Item seals: 0 to 5. Every weapon can take them since patch 2.8 (Seal Pearl), craftable ones included. Never on cash-shop jewelry, shields or other craftable items (except Realm items lvl 101 to 105). Options and ranges come from the game tables, based on the item level.",
     value: "Value",
     add: "Add",
     footer_disclaimer: `<b>Unofficial fan tool.</b> Florensia, its names, data and icons belong to their respective owners. This site is not affiliated with the game's publisher.`,
-    footer_credits: `Stat formulas, skill trees and data extraction based on <a href="https://github.com/HealYouDown/flandria" target="_blank" rel="noopener">Flandria</a> by HealYouDown, licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. This builder is distributed under the same license; its source code is this page itself. Data from the 2026-10-16 patch.`,
+    footer_credits: `Stat formulas, skill trees and data extraction based on <a href="https://github.com/HealYouDown/flandria" target="_blank" rel="noopener">Flandria</a> by HealYouDown, licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. This builder is distributed under the same license; its source code is this page itself. Data from patch 2.8 (2026-11-26).`,
   },
   // effect (bonus) names, by game effect code
   effects: {
@@ -244,6 +247,7 @@ registerLang("en", {
     159: "WIS",
     160: "WIL",
     161: "LUC",
+    900: "Critical / stun resistance",
     173: "Accuracy",
   },
   // weapon types, as shown in the item list

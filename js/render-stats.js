@@ -8,18 +8,18 @@ function renderHeader(){
 }
 
 function renderStats(){
-  const {t,stb,out,extras,sets,passives}=compute();
+  const {t,eff,cap,stb,out,extras,sets,passives}=compute();
   const left=pointsTotal()-pointsUsed();
   const pl=$("ptsLeft");pl.textContent=txn("free_points",left);pl.className="pill"+(left<0?" warn":"");
-  $("alloc").innerHTML=STATS.map(([k,ab,full])=>`<div class="arow" title="${full}"><b>${ab}</b><span class="base" title="${tx("class_base_and_manually_allocated_points")}">base ${CLASSES[S.cls].base[k]} · pts +${S.pts[k]||0}</span><span class="bonus" title="${tx("equipment_bonus_items_essences_seals_sets")}">${stb[k]?"bonus +"+stb[k]:""}</span><span class="tot">${t[k]}</span>${k==="luc"?"<span class=\"step\"></span>":`<span class="step"><button type="button" data-s="${k}" data-d="-1" aria-label="${tx("remove_from")} ${full}">−</button><button type="button" data-s="${k}" data-d="1" aria-label="${tx("add_to")} ${full}">+</button><button type="button" class="all" data-sall="${k}" title="${tx("all_points_in")} ${full}" aria-label="${tx("all_points_in")} ${full}">⇈</button></span>`}</div>`).join("");
+  $("alloc").innerHTML=STATS.map(([k,ab,full])=>`<div class="arow" title="${full}"><b>${ab}</b><span class="base" title="${tx("class_base_and_manually_allocated_points")}">base ${CLASSES[S.cls].base[k]} · pts +${S.pts[k]||0}</span><span class="bonus" title="${tx("equipment_bonus_items_essences_seals_sets")}">${stb[k]?"bonus +"+stb[k]:""}</span><span class="tot"${t[k]>cap?` title="${tx("soft_cap_title").replace("{cap}",cap).replace("{eff}",+eff[k].toFixed(2))}"`:""}>${t[k]}${t[k]>cap?`<small class="cap">${tx("soft_cap_short")} ${+eff[k].toFixed(1)}</small>`:""}</span>${k==="luc"?"<span class=\"step\"></span>":`<span class="step"><button type="button" data-s="${k}" data-d="-1" aria-label="${tx("remove_from")} ${full}">−</button><button type="button" data-s="${k}" data-d="1" aria-label="${tx("add_to")} ${full}">+</button><button type="button" class="all" data-sall="${k}" title="${tx("all_points_in")} ${full}" aria-label="${tx("all_points_in")} ${full}">⇈</button></span>`}</div>`).join("");
   const row=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;
   $("derived").innerHTML=
     `<div class="grp label">${tx("vitality")}</div>`+row("HP",out.hp)+row("MP",out.mp)+
     `<div class="grp label">${tx("melee")}</div>`+row(tx("attack"),`${out.melMin} ~ ${out.melMax}`)+row(tx("accuracy"),out.hm)+row(tx("critical"),out.cm)+
     `<div class="grp label">${tx("ranged")}</div>`+row(tx("attack"),`${out.rngMin} ~ ${out.rngMax}`)+row(tx("accuracy"),out.hr)+row(tx("critical"),out.crg)+
     `<div class="grp label">${tx("magic")}</div>`+row(tx("attack"),`${out.magMin} ~ ${out.magMax}`)+row(tx("accuracy"),out.hg)+row(tx("critical"),out.cg)+
-    `<div class="grp label">${tx("defense")}</div>`+row(tx("physical_def"),out.pd)+row(tx("magic_def"),out.md)+row(tx("evasion"),out.av)+
-    (out.speed?`<div class="grp label">${tx("weapon")}</div>`+row(tx("attack_speed"),(out.speed/1000).toFixed(2)+" s")+row(tx("range"),((110+out.range)/100).toFixed(1)+" m"):"");
+    `<div class="grp label">${tx("defense")}</div>`+row(tx("physical_def"),out.pd)+row(tx("magic_def"),out.md)+row(tx("evasion"),out.av)+(out.crs?row(tx("crit_stun_res"),out.crs+" %"):"")+
+    (out.speed?`<div class="grp label">${tx("weapon")}</div>`+row(tx("attack_speed"),(out.speed/1000).toFixed(2)+" s")+row(tx("range"),(((BASE_RANGE[S.cls]??BASE_RANGE_DEFAULT)+out.range)/100).toFixed(1)+" m"):"");
   $("extras").innerHTML=extras.map(e=>`<span>${e}</span>`).join("")+sets.map(({st,n,tr})=>`<span style="${n>=tr[0]?"border-color:var(--ok)":""}">Set ${esc(st.n)} ${Math.min(n,st.c)}/${st.c}${tx("colon")}${st.b.map((b,i)=>`<b style="font-weight:600;color:${n>=tr[i]?"var(--ok)":"var(--muted)"}">[${tr[i]}] ${fmtB(b)}</b>`).join(" ")}</span>`).join("")+(passives.length?`<span>${tx("passives")}${passives.map(esc).join(" · ")}</span>`:"");
   renderBuffs();
 }

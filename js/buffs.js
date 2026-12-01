@@ -1,4 +1,5 @@
 // Buff definitions (party, personal, spirit) and their effects.
+// tot: its % effects multiply the final value (all bonuses included) instead of the class base
 // share: can be received from any class; otherwise only the caster's own class/job. fx: [regex, codes per capture group, op]
 // builder-only effect code for "resistance against critical attacks and stuns" (no game effect code for it)
 const CRIT_STUN_RES=900;
@@ -11,7 +12,8 @@ const BUFFS=[
   {id:"nature",cls:"saint",sk:"cp003600",share:1,fx:[[/defense.*? by (\d+) and (\d+)/,[[12],[13]],"+"]]},
   {id:"life",cls:"saint",sk:"cp009300",share:1,fx:[[/HP by (\d+)/,[[0]],"+"]]},
   {id:"earth",cls:"saint",sk:"cp007800",share:1,fx:[[/defense.*? by (\d+) as well as their attack power and maximum HP by (\d+) and (\d+)/,[[12],[129],[0]],"+"]]},
-  {id:"spiritual",cls:"saint",sk:"cp003800",share:1,fx:[[/accuracy by (\d+)/,[[16]],"+"]]},
+  // Spiritual Power ("Magic Hit"): +N% magic accuracy, applied to the total (gear included): in-game 973 -> 1089, 1578 -> 1767 at 12%
+  {id:"spiritual",cls:"saint",sk:"cp003800",share:1,tot:1,fx:[[/accuracy by (\d+)%/,[[16]],"*"]]},
   {id:"windwalk",cls:"explorer",sk:"ck008100",share:1,fx:[[/by (\d+)%/,[[5]],"*"]]},
   {id:"aerial",cls:"explorer",sk:"ck008600",share:1,fx:[[/(?:avoidance|evasion) rate.*? by (\d+)/,[[4]],"+"]]},
   {id:"hitchain",cls:"explorer",sk:"ck001300",share:1,fx:[[/by (\d+)/,[[14,15]],"+"]]},

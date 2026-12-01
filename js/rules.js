@@ -58,7 +58,7 @@ function compute(){
   const sets=[];
   for(const [si,n] of Object.entries(setCount)){const st=D.sets[si];if(!st)continue;const tr=setTiers(st);st.b.forEach((b,i)=>{if(n>=tr[i])push(b)});sets.push({st,n,tr})}
   // passive skills: flat bonuses read from the description of the learned level
-  const buffs=[];for(const b of BUFFS){const lv=(S.bf||{})[b.id];if(!lv||!buffOk(b))continue;const fx=buffFx(b,Math.min(lv,buffMax(b)));fx.forEach(push);buffs.push({b,fx})}
+  const buffs=[],tmul={};for(const b of BUFFS){const lv=(S.bf||{})[b.id];if(!lv||!buffOk(b))continue;const fx=buffFx(b,Math.min(lv,buffMax(b)));fx.forEach(f=>b.tot&&f[1]==="*"?tmul[f[0]]=(tmul[f[0]]||0)+f[2]:push(f));buffs.push({b,fx})}
   const passives=[];
   let mast=0,rangeUp=0;
   const shieldOn=SLOTS.some(([k,,kind])=>kind==="shield"&&isActive(k)&&itemFrom(kind,S.eq[k]));
@@ -82,6 +82,7 @@ function compute(){
   const tr={};for(const [k] of STATS)tr[k]=soft(c.base[k]+(S.pts[k]||0),cap);
   const br=base(fk,L,tr);
   const A=code=>add[code]||0;
+  const T=code=>1+(tmul[code]||0); // % buffs on the total (see BUFFS tot)
   const P=(...codes)=>codes.reduce((a,k)=>a+(mul[k]||0),0);
   const ATK=[6,7,8,9,10,11];
   const V=(full,raw,flat,...pc)=>full+flat+raw*P(...pc,...(pc.some(k=>ATK.includes(k))?[129]:[]));
@@ -96,7 +97,7 @@ function compute(){
     melMin:r(V(b.raw.mel+mw(0),b.raw.mel+mw(0),A(7)+A(129)+mMel,7)),melMax:r(V(b.raw.mel+mw(1),b.raw.mel+mw(1),A(6)+A(129)+mMel,6)),
     rngMin:r(V(b.rng+rw(0),b.rng+rw(0),A(9)+A(129)+mRng,9)),rngMax:r(V(b.rng+rw(1),b.rng+rw(1),A(8)+A(129)+mRng,8)),
     magMin:r(V(b.mag+wm[0],b.mag+wm[0],A(11)+A(129),11)),magMax:r(V(b.mag+wm[1],b.mag+wm[1],A(10)+A(129),10)),
-    hm:r(V(b.hm,b.hm,A(14),14)),hr:r(V(b.hr,b.hr,A(15),15)),hg:r(V(b.hg,b.hg,A(16),16)),
+    hm:r(V(b.hm,b.hm,A(14),14)*T(14)),hr:r(V(b.hr,b.hr,A(15),15)*T(15)),hg:r(V(b.hg,b.hg,A(16),16)*T(16)),
     cm:r(V(b.cm,b.cm,A(23),23)),crg:r(V(b.crg,b.crg,A(24),24)),cg:r(V(b.cg,b.cg,A(25),25)),
     av:r(V(b.av,b.av,A(4),4)),pd:r((pd+A(12)+A(130))*(1+P(12,130))),md:r((md+A(13)+A(130))*(1+P(13,130))), // defense: % after all bonuses
     // Cariad in-game bug: uses the default ranged speed (1.50 s) and ranged speed bonuses instead of the weapon's own

@@ -38,6 +38,9 @@ $("skReset").addEventListener("click",()=>{S.sk={};renderAll();toast(tx("tree_re
 $("pkClose").addEventListener("click",()=>$("picker").close());
 $("exClose").addEventListener("click",()=>$("exDlg").close());
 $("cpClose").addEventListener("click",()=>$("cpDlg").close());
+$("legalOpen").addEventListener("click",()=>$("legalDlg").showModal());
+$("legalClose").addEventListener("click",()=>$("legalDlg").close());
+$("legalDlg").addEventListener("click",e=>{if(e.target===$("legalDlg"))$("legalDlg").close()});
 $("cpList").addEventListener("change",cpSync);
 $("cpAll").addEventListener("click",()=>{const b=[...document.querySelectorAll("#cpList [data-cpt]:not(:disabled)")];const on=b.some(i=>!i.checked);b.forEach(i=>i.checked=on);cpSync()});
 $("cpGo").addEventListener("click",cpPaste);

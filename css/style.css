@@ -182,6 +182,13 @@ footer{font-size:12px;color:var(--muted);max-width:80ch}
 .repo{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600}
 .repo:hover{color:var(--ink)}
 .repo svg{width:20px;height:20px;fill:currentColor}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.linkbtn:hover{color:var(--ink)}
+.legal{padding:4px 16px 16px;font-size:14px;line-height:1.5}
+.legal h4{font-size:13px;margin:14px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.legal p,.legal ul{margin:0 0 6px}
+.legal ul{padding-left:20px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:var(--r);font-weight:600;z-index:20}
 @media (prefers-reduced-motion:no-preference){.sk,.slot,.btn{transition:border-color .15s,background-color .15s}}
 .buffs{display:flex;flex-direction:column;gap:4px}

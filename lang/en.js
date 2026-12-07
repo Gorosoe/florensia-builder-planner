@@ -203,6 +203,23 @@ registerLang("en", {
     add: "Add",
     footer_disclaimer: `<b>Unofficial fan tool.</b> Florensia, its names, data and icons belong to their respective owners. This site is not affiliated with the game's publisher.`,
     footer_credits: `Stat formulas, skill trees and data extraction based on <a href="https://github.com/HealYouDown/flandria" target="_blank" rel="noopener">Flandria</a> by HealYouDown, licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. This builder is distributed under the same license; its source code is this page itself. Data from patch 2.8 (2026-11-26).`,
+    legal_link: "Legal notice and privacy",
+    legal_title: "Legal notice",
+    legal_body: `<h4>Publisher</h4>
+<p>Personal, free, non-commercial website published by a private individual. In accordance with article 6, III, 2 of French law no. 2004-575 of 21 June 2004 (LCEN), the publisher, a non-professional individual, has chosen to remain anonymous; identifying details have been provided to the host.</p>
+<p>Contact: via GitHub, <a href="https://github.com/Gorosoe" target="_blank" rel="noopener">github.com/Gorosoe</a> (or by opening an <a href="https://github.com/Gorosoe/florensia-builder-planner/issues" target="_blank" rel="noopener">issue on the repository</a>).</p>
+<h4>Host</h4>
+<p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Phone: +1 877 448 4820. Website: <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+<h4>Intellectual property</h4>
+<p>Florensia, its names, data and icons belong to their respective owners. The builder's code is licensed under AGPL-3.0.</p>
+<h4>Personal data</h4>
+<ul>
+<li>No account, no cookies, no analytics or advertising.</li>
+<li>Your builds and language choice are stored only in your browser (local storage). They are never sent to the site. You can erase them by clearing this site's data in your browser.</li>
+<li>Like any website, the host GitHub receives technical connection data (including your IP address) to serve the pages: see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>.</li>
+<li>No third-party services: fonts, icons and data are hosted with the site, and the page contacts no other server.</li>
+</ul>
+<p>The publisher does not collect or keep any personal data. For any question, contact them via GitHub. You can also contact the French data protection authority, the <a href="https://www.cnil.fr/en" target="_blank" rel="noopener">CNIL</a>.</p>`,
   },
   // effect (bonus) names, by game effect code
   effects: {

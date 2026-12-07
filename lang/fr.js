@@ -203,6 +203,23 @@ registerLang("fr", {
     add: "Ajouter",
     footer_disclaimer: `<b>Outil de fan non officiel.</b> Florensia, ses noms, données et icônes appartiennent à leurs propriétaires respectifs. Ce site n'est pas lié à l'éditeur du jeu.`,
     footer_credits: `Formules de stats, arbres de compétences et extraction des données basés sur <a href="https://github.com/HealYouDown/flandria" target="_blank" rel="noopener">Flandria</a> par HealYouDown, sous licence <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>. Ce builder est distribué sous la même licence ; son code source est cette page elle-même. Données du patch 2.8 du 26/11/2026.`,
+    legal_link: "Mentions légales et confidentialité",
+    legal_title: "Mentions légales",
+    legal_body: `<h4>Éditeur</h4>
+<p>Site personnel, gratuit et non commercial, édité par un particulier. Conformément à l'article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 (LCEN), l'éditeur, personne physique non professionnelle, a choisi de rester anonyme ; les éléments permettant de l'identifier ont été communiqués à l'hébergeur.</p>
+<p>Contact : via GitHub, <a href="https://github.com/Gorosoe" target="_blank" rel="noopener">github.com/Gorosoe</a> (ou en ouvrant une <a href="https://github.com/Gorosoe/florensia-builder-planner/issues" target="_blank" rel="noopener">issue sur le dépôt</a>).</p>
+<h4>Hébergeur</h4>
+<p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. Site : <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p>
+<h4>Propriété intellectuelle</h4>
+<p>Florensia, ses noms, données et icônes appartiennent à leurs propriétaires respectifs. Le code du builder est sous licence AGPL-3.0.</p>
+<h4>Données personnelles</h4>
+<ul>
+<li>Pas de compte, pas de cookie, pas d'outil de mesure d'audience ni de publicité.</li>
+<li>Tes builds et ton choix de langue sont enregistrés uniquement dans ton navigateur (stockage local). Ils ne sont jamais envoyés au site. Tu peux les effacer en supprimant les données du site dans ton navigateur.</li>
+<li>Comme pour tout site web, l'hébergeur GitHub reçoit des données techniques de connexion (dont l'adresse IP) pour servir les pages : voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité de GitHub</a>.</li>
+<li>Aucun service tiers : polices, icônes et données sont hébergées avec le site, la page ne contacte aucun autre serveur.</li>
+</ul>
+<p>L'éditeur ne collecte ni ne conserve aucune donnée personnelle. Pour toute question, contacte-le via GitHub. Tu peux aussi saisir la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>`,
   },
   // effect (bonus) names, by game effect code
   effects: {
